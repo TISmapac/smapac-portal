@@ -44,8 +44,8 @@ const directorio: Dependencia[] = [
     dependencia: "Coordinación de Comercialización",
     personas: [
       {
-        nombre: "C.P. Julia María Zuluaga Santiago",
-        cargo: "Titular de la Coordinación de Comercialización",
+        nombre: "",
+        cargo: "Coordinación de Comercialización",
         correo: "comercializacion@smapac.gob.mx",
       },
     ],
@@ -112,7 +112,9 @@ export default function DirectorioPage() {
                           key={p.correo}
                           className="border-t border-gray-100 even:bg-cyan-50/40 hover:bg-amber-50/60 transition-colors"
                         >
-                          <td className="px-5 py-3 font-medium text-gray-900">{p.nombre}</td>
+                          <td className="px-5 py-3 font-medium text-gray-900">
+                            {p.nombre || <span className="text-gray-400">—</span>}
+                          </td>
                           <td className="px-5 py-3 text-gray-600">{p.cargo}</td>
                           <td className="px-5 py-3">
                             <a
